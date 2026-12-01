@@ -1,0 +1,7 @@
+/target/
+/.whatsrust/
+*.db
+*.db-shm
+*.db-wal
+*.db.whatsrust-lock
+.env

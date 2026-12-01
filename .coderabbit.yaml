@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
+    drafts: false
+  path_instructions:
+    - path: "**/*.rs"
+      instructions: >
+        Check for protocol regressions, blocking I/O on async tasks, and changes
+        to public API or session behavior. Ask for focused regression coverage
+        where a change affects existing callers.
+issue_enrichment:
+  auto_enrich:
+    enabled: true
+  planning:
+    enabled: false

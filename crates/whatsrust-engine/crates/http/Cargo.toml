@@ -1,0 +1,72 @@
+[package]
+publish = false
+edition = "2024"
+rust-version = "1.94"
+name = "whatsrust-http"
+version = "0.7.0"
+authors = ["João Lucas <jlucaso@hotmail.com>"]
+build = false
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "Ureq-based HTTP client implementation for whatsapp-rust"
+readme = false
+license = "MIT"
+repository = "https://github.com/jlucaso1/whatsapp-rust"
+
+[features]
+danger-skip-tls-verify = []
+default = []
+
+[lib]
+name = "whatsapp_rust_ureq_http_client"
+path = "src/lib.rs"
+
+[dependencies.anyhow]
+version = "1.0"
+default-features = false
+
+[dependencies.async-trait]
+version = "0.1.91"
+
+[dependencies.tokio]
+version = "1.53.1"
+features = ["rt"]
+default-features = false
+
+[dependencies.ureq]
+version = "3.3.0"
+features = ["rustls"]
+default-features = false
+
+[dependencies.wacore]
+package = "whatsrust-core"
+path = "../core"
+version = "0.7.0"
+default-features = false
+
+[dev-dependencies.tokio]
+version = "1.53.1"
+features = [
+    "rt",
+    "macros",
+]
+default-features = false
+
+[lints.clippy]
+dbg_macro = "deny"
+disallowed_methods = "deny"
+disallowed_types = "deny"
+print_stderr = "warn"
+print_stdout = "warn"
+todo = "deny"
+
+[lints.rust]
+unused_qualifications = "warn"
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+priority = 0
+check-cfg = ["cfg(docsrs)"]

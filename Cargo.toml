@@ -1,0 +1,60 @@
+[package]
+name = "whatsrust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "WhatsApp Web client, CLI, and local HTTP API in Rust"
+license = "MPL-2.0"
+readme = "README.md"
+publish = false
+
+[[bin]]
+name = "whatsrust"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[features]
+default = ["cli"]
+cli = [
+    "dep:axum",
+    "dep:clap",
+    "dep:qrcode",
+    "dep:subtle",
+    "dep:tokio-stream",
+    "dep:tokio-util",
+    "tokio/net",
+    "tokio/rt-multi-thread",
+    "tokio/signal",
+]
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", optional = true }
+base64 = "0.22"
+clap = { version = "4.5", optional = true, features = ["derive", "env"] }
+form_urlencoded = "1"
+qrcode = { version = "0.14", optional = true, default-features = false }
+rand = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = { version = "0.11", default-features = false }
+subtle = { version = "2.6", optional = true }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+tokio-stream = { version = "0.1", optional = true, features = ["sync"] }
+tokio-util = { version = "0.7", optional = true }
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+whatsrust-engine = { path = "crates/whatsrust-engine", default-features = false, features = ["sqlite-storage", "tokio-transport", "tokio-native", "ureq-client"] }
+whatsrust-proto = { path = "crates/whatsrust-proto" }
+
+[workspace]
+members = [
+    "crates/whatsrust-proto",
+    "crates/whatsrust-engine",
+    "crates/whatsrust-engine/crates/*",
+]
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "signal"] }
+tower = { version = "0.5", features = ["util"] }

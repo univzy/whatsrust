@@ -1,0 +1,112 @@
+[package]
+publish = false
+edition = "2024"
+rust-version = "1.94"
+name = "whatsrust-binary"
+version = "0.7.0"
+authors = ["João Lucas <jlucaso@hotmail.com>"]
+build = "build.rs"
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "Binary data and constants for WhatsApp protocol"
+readme = false
+license = "MIT"
+repository = "https://github.com/jlucaso1/whatsapp-rust"
+
+[features]
+default = []
+serde = [
+    "dep:serde",
+    "compact_str/serde",
+    "smallvec/serde",
+]
+simd = []
+tracing-pii = []
+
+[lib]
+name = "wacore_binary"
+crate-type = ["rlib"]
+path = "src/lib.rs"
+
+[dependencies.bytes]
+version = "1.12"
+default-features = false
+
+[dependencies.compact_str]
+version = "0.10"
+default-features = false
+
+[dependencies.itoa]
+version = "1"
+
+[dependencies.serde]
+version = "1.0"
+features = [
+    "derive",
+    "rc",
+]
+optional = true
+
+[dependencies.smallvec]
+version = "1.15"
+
+[dependencies.smoothutf8]
+version = "0.2.3"
+default-features = false
+
+[dependencies.stable_deref_trait]
+version = "1.2.1"
+
+[dependencies.yoke]
+version = "0.8"
+features = ["derive"]
+
+[dependencies.zlib-rs]
+version = "0.6.6"
+features = [
+    "std",
+    "rust-allocator",
+]
+default-features = false
+
+[dev-dependencies.flate2]
+version = "1.1.9"
+features = ["zlib-rs"]
+default-features = false
+
+[dev-dependencies.serde_json]
+version = "1.0"
+features = ["std"]
+default-features = false
+
+[build-dependencies.serde]
+version = "1.0"
+features = [
+    "derive",
+    "rc",
+    "alloc",
+]
+
+[build-dependencies.serde_json]
+version = "1.0"
+features = ["std"]
+default-features = false
+
+[lints.clippy]
+dbg_macro = "deny"
+disallowed_methods = "deny"
+disallowed_types = "deny"
+print_stderr = "warn"
+print_stdout = "warn"
+todo = "deny"
+
+[lints.rust]
+unused_qualifications = "warn"
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+priority = 0
+check-cfg = ["cfg(docsrs)"]

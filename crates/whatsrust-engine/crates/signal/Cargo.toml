@@ -1,0 +1,148 @@
+[package]
+publish = false
+edition = "2024"
+rust-version = "1.94"
+name = "whatsrust-signal"
+version = "0.7.0"
+authors = ["João Lucas <jlucaso@hotmail.com>"]
+build = false
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "Signal Protocol implementation for the WhatsApp platform"
+readme = false
+license = "MIT"
+repository = "https://github.com/jlucaso1/whatsapp-rust"
+
+[features]
+legacy-session-interop = []
+
+[lib]
+name = "wacore_libsignal"
+path = "src/lib.rs"
+
+[dependencies.aes]
+version = "0.9.2"
+
+[dependencies.async-lock]
+version = "3"
+default-features = false
+
+[dependencies.async-trait]
+version = "0.1.91"
+
+[dependencies.buffa]
+version = "0.9.1"
+features = ["json"]
+default-features = false
+
+[dependencies.bytes]
+version = "1.12"
+default-features = false
+
+[dependencies.cbc]
+version = "0.2"
+features = ["alloc"]
+
+[dependencies.chrono]
+version = "0.4"
+features = ["now"]
+default-features = false
+
+[dependencies.ctr]
+version = "0.10"
+default-features = false
+
+[dependencies.curve25519-dalek]
+version = "5.0.0"
+
+[dependencies.ghash]
+version = "0.6.0"
+
+[dependencies.hex]
+version = "0.4"
+features = ["alloc"]
+default-features = false
+
+[dependencies.hkdf]
+version = "0.13.0"
+default-features = false
+
+[dependencies.hmac]
+version = "0.13.0"
+default-features = false
+
+[dependencies.log]
+version = "0.4"
+
+[dependencies.portable-atomic]
+version = "1"
+features = ["fallback"]
+default-features = false
+
+[dependencies.rand]
+version = "0.10"
+
+[dependencies.serde]
+version = "1.0"
+features = [
+    "derive",
+    "rc",
+    "alloc",
+]
+
+[dependencies.sha1]
+version = "0.11.0"
+default-features = false
+
+[dependencies.sha2]
+version = "0.11.0"
+default-features = false
+
+[dependencies.subtle]
+version = "2.6"
+default-features = false
+
+[dependencies.thiserror]
+version = "2.0.19"
+
+[dependencies.wacore-derive]
+package = "whatsrust-derive"
+path = "../derive"
+version = "0.7.0"
+
+[dependencies.waproto]
+package = "whatsrust-wire"
+path = "../wire"
+version = "0.7.0"
+
+[dependencies.x25519-dalek]
+version = "3.0.0"
+features = ["static_secrets"]
+
+[dev-dependencies.futures]
+version = "0.3"
+features = [
+    "alloc",
+    "async-await",
+    "executor",
+]
+default-features = false
+
+[lints.clippy]
+dbg_macro = "deny"
+disallowed_methods = "deny"
+disallowed_types = "deny"
+print_stderr = "warn"
+print_stdout = "warn"
+todo = "deny"
+
+[lints.rust]
+unused_qualifications = "warn"
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+priority = 0
+check-cfg = ["cfg(docsrs)"]

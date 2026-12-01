@@ -1,0 +1,48 @@
+[package]
+publish = false
+edition = "2024"
+rust-version = "1.94"
+name = "whatsrust-derive"
+version = "0.7.0"
+authors = ["João Lucas <jlucaso@hotmail.com>"]
+build = false
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "Derive macros for wacore protocol types"
+readme = false
+license = "MIT"
+repository = "https://github.com/jlucaso1/whatsapp-rust"
+
+[lib]
+name = "wacore_derive"
+path = "src/lib.rs"
+proc-macro = true
+
+[dependencies.proc-macro2]
+version = "1.0"
+
+[dependencies.quote]
+version = "1.0"
+
+[dependencies.syn]
+version = "3.0"
+features = ["full"]
+
+[lints.clippy]
+dbg_macro = "deny"
+disallowed_methods = "deny"
+disallowed_types = "deny"
+print_stderr = "warn"
+print_stdout = "warn"
+todo = "deny"
+
+[lints.rust]
+unused_qualifications = "warn"
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+priority = 0
+check-cfg = ["cfg(docsrs)"]

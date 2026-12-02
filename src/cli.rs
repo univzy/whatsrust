@@ -1,6 +1,6 @@
 use std::{
     io::{self, IsTerminal, Write},
-    net::Ipv4Addr,
+    net::IpAddr,
     path::{Path, PathBuf},
     time::Duration,
 };
@@ -42,6 +42,9 @@ enum Command {
     Listen,
     /// Run the local HTTP API and display pairing prompts
     Serve {
+        /// IP address to bind the HTTP API
+        #[arg(long, default_value = "127.0.0.1")]
+        bind: IpAddr,
         #[arg(long, default_value_t = 8765)]
         port: u16,
     },
@@ -66,9 +69,9 @@ pub async fn run() -> Result<()> {
     match command {
         Command::Ping => run_session(&db, pair_phone, ping::run).await,
         Command::Listen => run_session(&db, pair_phone, listen).await,
-        Command::Serve { port } => {
+        Command::Serve { bind, port } => {
             let token = crate::api::token_from_env()?;
-            let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, port))
+            let listener = TcpListener::bind((bind, port))
                 .await
                 .context("bind HTTP API")?;
             let address = listener.local_addr()?;
@@ -214,4 +217,25 @@ fn show_pairing(event: PairingEvent) {
             Err(_) => writeln!(output, "Could not render the pairing QR. Try --pair-phone."),
         },
     };
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn serve_defaults_to_loopback_and_accepts_an_explicit_bind() {
+        let default = Cli::try_parse_from(["whatsrust", "serve"]).unwrap();
+        let Command::Serve { bind, port } = default.command else {
+            panic!("expected serve");
+        };
+        assert!(bind.is_loopback());
+        assert_eq!(port, 8765);
+
+        let container = Cli::try_parse_from(["whatsrust", "serve", "--bind", "0.0.0.0"]).unwrap();
+        let Command::Serve { bind, .. } = container.command else {
+            panic!("expected serve");
+        };
+        assert!(bind.is_unspecified());
+    }
 }

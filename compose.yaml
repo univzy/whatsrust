@@ -1,0 +1,17 @@
+services:
+  whatsrust:
+    image: whatsrust:local
+    build: .
+    command: ["serve", "--bind", "0.0.0.0"]
+    environment:
+      WHATSRUST_API_TOKEN: ${WHATSRUST_API_TOKEN:?Set WHATSRUST_API_TOKEN before starting the API}
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - session:/data
+    stop_grace_period: 30s
+
+volumes:
+  session:
+    name: whatsrust-session
+    external: true

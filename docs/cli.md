@@ -6,7 +6,7 @@ Run these commands from the `whatsrust` directory. After `cargo build --locked -
 | --- | --- |
 | `whatsrust ping` | Link a device and reply to `ping` in your WhatsApp self-chat |
 | `whatsrust listen` | Connect and print incoming message events to stdout as JSON Lines |
-| `whatsrust serve [--port 8765]` | Run the HTTP API on `127.0.0.1` and show pairing prompts in the terminal |
+| `whatsrust serve [--bind 127.0.0.1] [--port 8765]` | Run the HTTP API and show pairing prompts in the terminal |
 | `whatsrust send --to <recipient> --text <text>` | Send one message, print its ID as JSON, and disconnect |
 | `whatsrust jid <recipient>` | Validate and print a canonical address without opening SQLite or connecting |
 | `whatsrust --help` | Show options and subcommands |

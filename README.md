@@ -28,6 +28,10 @@ cargo run --locked -- listen
 
 To link with a code, run `cargo run --locked -- listen --pair-phone +628123456789` with the international number of the account you want to link. Choose phone-number linking in **Linked devices** and enter the code shown in the terminal. [Pairing guide](docs/cli.md#pair-a-device)
 
+## Docker
+
+Build the image with `docker build -t whatsrust:local .`. Use an interactive container for device linking and a named volume to reuse the SQLite session. Docker Compose runs the authenticated HTTP API with its host port bound to localhost. [Docker setup and commands](docs/docker.md)
+
 ## CLI
 
 Show the available commands with `cargo run --locked -- --help`. For a standalone executable, run `cargo build --locked --release` and use `target/release/whatsrust` on Linux or macOS, or `target\release\whatsrust.exe` on Windows.
@@ -77,6 +81,7 @@ Use `--db <path>` or `WHATSRUST_DB` to choose a SQLite file. Run one WhatsRust p
 ## Documentation
 
 - [CLI and troubleshooting](docs/cli.md)
+- [Docker and Docker Compose](docs/docker.md)
 - [HTTP endpoints, responses, and SSE events](docs/http.md)
 - [Rust library and protocol access](docs/library.md)
 - [Migrating from WhatsMeow and compatibility notes](docs/migration.md)

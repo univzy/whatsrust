@@ -1,6 +1,6 @@
 # WhatsRust HTTP API
 
-The `serve` command exposes one WhatsApp session at `http://127.0.0.1:8765`. Run it in a terminal for initial pairing. Pass `--port` to change the port, or `--port 0` to request an available port and read the bound address from stderr.
+The `serve` command exposes one WhatsApp session at `http://127.0.0.1:8765` by default. Run it in a terminal for initial pairing. Pass `--port` to change the port, or `--port 0` to request an available port and read the bound address from stderr. Use `--bind <ip>` to select the listen address. [Docker port mapping](docker.md#serve-the-http-api)
 
 ## Start the server
 
@@ -24,7 +24,7 @@ export WHATSRUST_API_TOKEN="$(openssl rand -hex 32)"
 cargo run --locked -- serve
 ```
 
-Use the same token in the shell or process making API calls. Keep it private. The server accepts 32 to 128 ASCII characters chosen from `A-Z`, `a-z`, `0-9`, `-`, `_`, `.`, and `~`. Send the token as `Authorization: Bearer <token>`. The API uses HTTP on loopback. The token grants access to sending messages and reading the session's message events.
+Use the same token in the shell or process making API calls. Keep it private. The server accepts 32 to 128 ASCII characters chosen from `A-Z`, `a-z`, `0-9`, `-`, `_`, `.`, and `~`. Send the token as `Authorization: Bearer <token>`. The API defaults to HTTP on loopback. The token grants access to sending messages and reading the session's message events.
 
 ## Endpoints
 

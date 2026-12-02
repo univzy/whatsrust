@@ -1,12 +1,12 @@
 use std::{
     io::{self, IsTerminal, Write},
-    net::Ipv4Addr,
+    net::IpAddr,
     path::{Path, PathBuf},
     time::Duration,
 };
 
 use anyhow::{Context, Result, bail};
-use clap::{Parser, Subcommand};
+use clap::{Args, Parser, Subcommand};
 use qrcode::{QrCode, render::unicode::Dense1x2};
 use serde::Serialize;
 use serde_json::json;
@@ -41,10 +41,7 @@ enum Command {
     /// Link a device and print incoming message events as JSON lines
     Listen,
     /// Run the local HTTP API and display pairing prompts
-    Serve {
-        #[arg(long, default_value_t = 8765)]
-        port: u16,
-    },
+    Serve(ServeArgs),
     /// Open the session, send one text message, and print its ID as JSON
     Send {
         #[arg(long)]
@@ -54,6 +51,23 @@ enum Command {
     },
     /// Validate and normalize a recipient without connecting
     Jid { recipient: String },
+}
+
+#[derive(Args)]
+struct ServeArgs {
+    /// IP address to bind the HTTP API
+    #[arg(long, default_value = "127.0.0.1")]
+    bind: IpAddr,
+    #[arg(long, default_value_t = 8765)]
+    port: u16,
+}
+
+impl ServeArgs {
+    async fn bind_listener(&self) -> Result<TcpListener> {
+        TcpListener::bind((self.bind, self.port))
+            .await
+            .context("bind HTTP API")
+    }
 }
 
 pub async fn run() -> Result<()> {
@@ -66,11 +80,9 @@ pub async fn run() -> Result<()> {
     match command {
         Command::Ping => run_session(&db, pair_phone, ping::run).await,
         Command::Listen => run_session(&db, pair_phone, listen).await,
-        Command::Serve { port } => {
+        Command::Serve(args) => {
             let token = crate::api::token_from_env()?;
-            let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, port))
-                .await
-                .context("bind HTTP API")?;
+            let listener = args.bind_listener().await?;
             let address = listener.local_addr()?;
             run_session(&db, pair_phone, move |client, stop| async move {
                 eprintln!("HTTP API listening at http://{address}");
@@ -214,4 +226,35 @@ fn show_pairing(event: PairingEvent) {
             Err(_) => writeln!(output, "Could not render the pairing QR. Try --pair-phone."),
         },
     };
+}
+
+#[cfg(test)]
+mod tests {
+    use std::net::Ipv4Addr;
+
+    use super::*;
+
+    #[tokio::test]
+    async fn serve_binds_to_loopback_by_default_and_to_an_explicit_wildcard() {
+        let cases: &[(&[&str], Ipv4Addr)] = &[
+            (&["whatsrust", "serve"], Ipv4Addr::LOCALHOST),
+            (
+                &["whatsrust", "serve", "--bind", "0.0.0.0"],
+                Ipv4Addr::UNSPECIFIED,
+            ),
+        ];
+
+        for &(argv, expected_ip) in cases {
+            let Command::Serve(mut args) = Cli::try_parse_from(argv).unwrap().command else {
+                panic!("expected serve");
+            };
+            assert_eq!(args.port, 8765);
+            args.port = 0;
+
+            let listener = args.bind_listener().await.unwrap();
+            let address = listener.local_addr().unwrap();
+            assert_eq!(address.ip(), IpAddr::V4(expected_ip));
+            assert_ne!(address.port(), 0);
+        }
+    }
 }

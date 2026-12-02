@@ -1,0 +1,8 @@
+**/.git
+**/target
+**/.whatsrust
+**/.env*
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.db.whatsrust-lock

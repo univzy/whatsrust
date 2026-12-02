@@ -1,14 +1,8 @@
 //! Pure helpers for notification stanza parsing.
 //!
-//! The notification handler (`whatsapp-rust/src/handlers/notification.rs`) is
-//! tightly coupled to `Client` -- every handler dispatches events via
-//! `client.core.event_bus`, accesses caches, spawns tasks, etc.  The actual
-//! notification type parsing is already delegated to typed parsers in sibling
-//! modules (`DeviceNotification`, `GroupNotification`, `BusinessNotification`).
-//!
-//! This module exposes the small remaining pure helpers that were inlined in
-//! the handler.  If more parsing logic is added to the handler in the future,
-//! it should be extracted here as pure functions.
+//! The handler in `whatsrust-engine/src/handlers/notification/mod.rs` manages
+//! client state, event dispatch, and tasks. Typed parsers in the sibling
+//! modules handle device, group, and business notifications.
 
 use wacore_binary::Node;
 

@@ -989,7 +989,7 @@ pub enum Event {
 pub struct PairPasskeyRequest {
     /// Verbatim `PublicKeyCredentialRequestOptions` JSON from the server. Pass it
     /// straight to a WebAuthn `get` (e.g. Android Credential Manager), or parse it
-    /// with `whatsapp_rust::passkey::parse_request_options`.
+    /// with `whatsrust_engine::passkey::parse_request_options`.
     pub request_options_json: String,
 }
 

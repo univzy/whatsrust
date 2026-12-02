@@ -911,8 +911,8 @@ async fn run_call_with_clock_and_wallclock(
     // stalled relay write (SCTP cwnd, a congested link, a loaded host) is simply pending here and never
     // freezes the inbound jitter buffer or the playout tick. Awaiting `transport.send()` inline coupled
     // the two: a slow send parked the loop, inbound packets queued then arrived in a burst, and the
-    // playout tick fired late -- so the jitter buffer overflowed then underran (audible glitching,
-    // worst whatsapp-rust<->whatsapp-rust where both ends stalled; the official client decouples them).
+    // playout tick fired late, so the jitter buffer overflowed and then underran. Glitches were
+    // worst when both clients stalled. The official client decouples send and receive.
     // Video is queued per access unit so overload never leaves half an IDR on the wire.
     let mut send_queue: VecDeque<SendBatch> = VecDeque::new();
     let mut awaiting_video_keyframe = false;
@@ -2642,7 +2642,7 @@ mod tests {
     }
 
     // Regression: a wedged relay write must NOT freeze the receive/playout path. This reproduces the
-    // root cause of the whatsapp-rust<->whatsapp-rust glitching: with the old inline
+    // glitching that occurred when both clients sent inline. With the old
     // `transport.send().await`, the first send (the STUN allocate) blocked the whole loop, so inbound
     // packets never decoded and the speaker starved (silent/choppy audio). Now the send is decoupled,
     // so injected peer RTP still decodes to audible playout while the send is stuck forever.

@@ -1,7 +1,7 @@
 //! Pure helpers for receipt stanza logic.
 //!
 //! These functions contain no runtime dependencies (`self`, `Client`, spawn, sleep).
-//! Orchestration and dispatch remain in `whatsapp-rust/src/receipt.rs`.
+//! Orchestration and dispatch live in `whatsrust-engine/src/receipt.rs`.
 
 use crate::types::message::{MessageCategory, MessageInfo};
 use crate::types::presence::ReceiptType;
@@ -110,11 +110,9 @@ pub fn collect_simple_message_ids(
 /// own-account fanouts (`isMeAccount(author)`). For all other own messages,
 /// receipts are skipped.
 ///
-/// NOTE: the message-dispatch hot path uses
-/// `crate::client::Client::should_send_delivery_receipt` (in the
-/// `whatsapp-rust` crate), which is authoritative and intentionally diverges
-/// here (it also sends `<receipt context="status">` for status broadcasts,
-/// which this copy still skips). The self-fanout rule is shared via
+/// The message-dispatch path uses `Client::should_send_delivery_receipt` in
+/// `whatsrust-engine/src/receipt.rs`. That path also sends
+/// `<receipt context="status">` for status broadcasts. Both paths share
 /// [`MessageSource::is_self_fanout`](crate::types::message::MessageSource::is_self_fanout).
 pub fn should_send_delivery_receipt(info: &MessageInfo) -> bool {
     if info.id.is_empty()
@@ -285,7 +283,7 @@ mod tests {
     fn allow_self_fanout_with_recipient() {
         // Own outgoing message echoed back (is_from_me + recipient): needs a
         // sender receipt. A recipient-less own message (skip_own_non_peer_*)
-        // stays skipped. Mirrors the hot-path copy in the whatsapp-rust crate.
+        // stays skipped. Mirrors the rule in the WhatsRust engine.
         let info = MessageInfo {
             id: "FANOUT1".to_string(),
             source: MessageSource {

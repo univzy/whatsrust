@@ -2,8 +2,8 @@
 //!
 //! Constants and predicate functions with no runtime dependencies
 //! (`self`, `Client`, spawn, sleep). The keepalive loop orchestration
-//! and IQ error classification remain in `whatsapp-rust/src/keepalive.rs`
-//! because `IqError` depends on `SocketError` which lives in whatsapp-rust.
+//! and IQ error classification live in `whatsrust-engine/src/keepalive.rs`
+//! because `IqError` depends on the engine's `SocketError`.
 
 use std::time::Duration;
 

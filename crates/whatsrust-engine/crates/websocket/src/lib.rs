@@ -1,4 +1,4 @@
-//! Tokio WebSocket transport for whatsapp-rust.
+//! Tokio WebSocket transport for WhatsRust.
 //!
 //! For custom connections, use [`from_websocket`].
 

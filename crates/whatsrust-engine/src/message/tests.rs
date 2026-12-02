@@ -11836,7 +11836,7 @@ async fn addon_decrypts_right_after_capture_without_flush() {
 // ===========================================================================
 // Empirical steady-state session-decrypt benchmark (ignored; run explicitly).
 //
-//   cargo test -p whatsapp-rust --release bench_session_decrypt_throughput \
+//   cargo test -p whatsrust-engine --release bench_session_decrypt_throughput \
 //       -- --ignored --nocapture
 //
 // Wall-clock gives throughput; for deterministic CPU-instructions and

@@ -12,7 +12,7 @@
     any(target_arch = "wasm32", target_os = "espidf")
 ))]
 compile_error!(
-    "the native VoIP features of `whatsapp-rust` pull webrtc-rs and do not build on \
+    "the native VoIP features of `whatsrust-engine` pull webrtc-rs and do not build on \
      wasm32/espidf. For those targets use `wacore/voip` for crypto/encoded transport and \
      optionally `wacore/voip-mlow` for the pure-Rust MLOW codec."
 );

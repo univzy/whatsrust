@@ -123,13 +123,9 @@ Local tests run without a WhatsApp account. They cover session locking, HTTP rou
 
 ## Contributing
 
-1. Run `git status` and `git branch --show-current`. If you find uncommitted changes you did not make, check with the owner before continuing.
-2. Fetch `origin` and branch from its up-to-date default branch. Use `<type>/<short-kebab-description>`, such as `docs/git-workflow` or `fix/media-download`, and keep each branch focused on one task.
-3. Make small, focused commits. Stage specific files, review `git diff --staged` for secrets and generated artifacts, and run the [build checks](#build-checks) before committing.
-4. Use Conventional Commits in the form `<type>(<scope>): <summary>`. Write the summary in lowercase imperative mood, keep it under 72 characters, and omit the trailing period. For example, `docs(readme): document git workflow`.
-5. Push your task branch with `git push -u origin <branch>` and share the branch name, commits, changes, test results, and any follow-ups for review. Leave the merge to the maintainer.
+Start from the latest `main` on a task branch. Stage specific files, run the build checks before committing, and use Conventional Commits. Leave the merge to a maintainer. [Contribution guide](CONTRIBUTING.md) · [Git workflow rules](docs/gitrules.md)
 
-Get explicit approval before destructive Git operations, history rewrites on shared branches, or changes to Git configuration, hooks, or remotes. See the full rules for handling conflicts and correcting mistakes. [Git workflow rules](docs/gitrules.md)
+Use the GitHub issue forms to report a bug or request a feature. [Open an issue](https://github.com/univzy/whatsrust/issues/new/choose)
 
 ### Automated checks and reviews
 

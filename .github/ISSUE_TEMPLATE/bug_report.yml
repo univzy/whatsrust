@@ -1,0 +1,42 @@
+name: Bug report
+description: Report unexpected behavior or incorrect documentation.
+labels: [bug]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected area
+      options:
+        - Rust library
+        - CLI
+        - HTTP API
+        - Docker
+        - Documentation
+        - Other or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Describe what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Share a minimal example, command, request, or link to the affected documentation.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your OS and WhatsRust version or commit. Add the Rust toolchain or Docker image tag if relevant.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Remove phone numbers, chat IDs, message contents, tokens, and pairing codes before sharing. Keep QR codes and session files private.
+      render: text
